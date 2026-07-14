@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for Tic Tac Toe - A fun two-player board game by Sandipan." />
+  <title>Privacy Policy – Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f1a;
+      --surface: #141726;
+      --surface2: #1c2035;
+      --border: #2a2f4a;
+      --accent: #7c6ef7;
+      --accent2: #e040fb;
+      --text: #e8eaf6;
+      --text-muted: #8892b0;
+      --text-dim: #546080;
+      --glow: rgba(124,110,247,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d0f1a 0%, #1a1040 50%, #0d0f1a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 20px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(124,110,247,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 6px #4caf50;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+
+    .grid-icon {
+      font-size: 52px;
+      margin-bottom: 16px;
+      display: block;
+      filter: drop-shadow(0 0 20px rgba(124,110,247,0.6));
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 60%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 15px; }
+
+    .last-updated {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--glow);
+      border: 1px solid rgba(124,110,247,0.3);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 48px;
+    }
+
+    .toc h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 6px 24px;
+    }
+
+    .toc li a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .toc li a:hover { color: var(--accent); }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .section:hover {
+      border-color: rgba(124,110,247,0.4);
+      box-shadow: 0 0 30px rgba(124,110,247,0.08);
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      border-radius: 3px 0 0 3px;
+    }
+
+    .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+
+    .section-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    h2 { font-size: 20px; font-weight: 600; color: var(--text); }
+
+    p { color: var(--text-muted); font-size: 15px; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol { padding-left: 0; list-style: none; }
+
+    ul li, ol li {
+      color: var(--text-muted);
+      font-size: 15px;
+      padding: 8px 0 8px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      position: relative;
+    }
+
+    ul li:last-child, ol li:last-child { border-bottom: none; }
+    ul li::before { content: 'triangle'; content: '\25b8'; color: var(--accent); position: absolute; left: 6px; }
+
+    .highlight-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .highlight-box.green { border-color: rgba(76,175,80,0.3); background: rgba(76,175,80,0.06); }
+    .highlight-box.purple { border-color: rgba(124,110,247,0.3); background: rgba(124,110,247,0.06); }
+    .highlight-box.orange { border-color: rgba(255,152,0,0.3); background: rgba(255,152,0,0.06); }
+    .highlight-box p { margin: 0; font-size: 14px; }
+    .highlight-box strong { color: var(--text); }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(124,110,247,0.12) 0%, rgba(224,64,251,0.08) 100%);
+      border: 1px solid rgba(124,110,247,0.3);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .contact-card a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 16px; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+    footer span { color: var(--accent); }
+
+    code {
+      background: var(--surface2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    a { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .section { padding: 24px 20px; }
+      .toc { padding: 20px; }
+      .toc ol { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="app-badge">
+    <span class="badge-dot"></span>
+    Tic Tac Toe &middot; com.sandipan.tictactoe
+  </div>
+  <span class="grid-icon">&#8862;</span>
+  <h1>Privacy Policy</h1>
+  <p class="subtitle">We value your privacy. Here's everything you need to know.</p>
+  <div class="last-updated">Last updated: July 14, 2025</div>
+</header>
+
+<div class="container">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>&#128203; Table of Contents</h2>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#data-collected">Information We Collect</a></li>
+      <li><a href="#data-not-collected">Data We Do NOT Collect</a></li>
+      <li><a href="#data-use">How We Use Information</a></li>
+      <li><a href="#data-sharing">Data Sharing &amp; Disclosure</a></li>
+      <li><a href="#third-party">Third-Party Services</a></li>
+      <li><a href="#children">Children's Privacy</a></li>
+      <li><a href="#security">Data Security</a></li>
+      <li><a href="#retention">Data Retention</a></li>
+      <li><a href="#rights">Your Rights</a></li>
+      <li><a href="#changes">Changes to This Policy</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <div class="section" id="overview">
+    <div class="section-header">
+      <div class="section-icon">&#128214;</div>
+      <h2>1. Overview</h2>
+    </div>
+    <p>This Privacy Policy applies to the <strong>Tic Tac Toe</strong> mobile application (the "App"), developed by <strong>Sandipan</strong> ("we", "us", or "our"). The App is available on the Google Play Store under the package name <code>com.sandipan.tictactoe</code>.</p>
+    <p>By downloading or using the App, you agree to the terms described in this policy. We are committed to protecting your personal information and your right to privacy.</p>
+    <div class="highlight-box green">
+      <p>&#9989; <strong>Short version:</strong> Tic Tac Toe is a simple offline game. We do <strong>not</strong> collect, store, or share any personal data. Your privacy is fully protected.</p>
+    </div>
+  </div>
+
+  <!-- 2. INFORMATION WE COLLECT -->
+  <div class="section" id="data-collected">
+    <div class="section-header">
+      <div class="section-icon">&#128193;</div>
+      <h2>2. Information We Collect</h2>
+    </div>
+    <p>The App is designed to function entirely <strong>offline</strong> without requiring any user account or internet connection. We collect minimal information only as described below:</p>
+    <div class="highlight-box purple">
+      <p>&#128242; <strong>Device Information (Non-personal):</strong> Standard Android system data such as OS version and device type may be used by the Android platform for crash reporting. This data is anonymized and not linked to any individual user.</p>
+    </div>
+    <ul>
+      <li>We do <strong>not</strong> collect your name, email, or any contact information</li>
+      <li>We do <strong>not</strong> collect location data</li>
+      <li>We do <strong>not</strong> collect payment information</li>
+      <li>We do <strong>not</strong> use cookies or tracking technologies</li>
+      <li>We do <strong>not</strong> require account registration</li>
+    </ul>
+  </div>
+
+  <!-- 3. DATA NOT COLLECTED -->
+  <div class="section" id="data-not-collected">
+    <div class="section-header">
+      <div class="section-icon">&#128683;</div>
+      <h2>3. Data We Do NOT Collect</h2>
+    </div>
+    <p>We explicitly confirm that the following data is <strong>never collected</strong> by this App:</p>
+    <ul>
+      <li>Personal identification information (name, address, phone number)</li>
+      <li>Email addresses or login credentials</li>
+      <li>Financial or payment information</li>
+      <li>Precise or approximate location data</li>
+      <li>Camera, microphone, or media access</li>
+      <li>Contacts, call logs, or SMS data</li>
+      <li>Browsing history or search history</li>
+      <li>Health or fitness data</li>
+      <li>Social media information</li>
+      <li>Advertising identifiers (IDFA, GAID)</li>
+    </ul>
+  </div>
+
+  <!-- 4. HOW WE USE INFORMATION -->
+  <div class="section" id="data-use">
+    <div class="section-header">
+      <div class="section-icon">&#9881;&#65039;</div>
+      <h2>4. How We Use Information</h2>
+    </div>
+    <p>Since we do not collect personal information, there is no personal data to use. Any anonymized technical data that may be generated is used solely for:</p>
+    <ul>
+      <li>Identifying and fixing crashes or bugs in the App</li>
+      <li>Improving App performance and stability</li>
+      <li>Ensuring compatibility with various Android devices</li>
+    </ul>
+    <p>We do <strong>not</strong> use any data for advertising, marketing, profiling, or selling to third parties.</p>
+  </div>
+
+  <!-- 5. DATA SHARING -->
+  <div class="section" id="data-sharing">
+    <div class="section-header">
+      <div class="section-icon">&#129309;</div>
+      <h2>5. Data Sharing &amp; Disclosure</h2>
+    </div>
+    <p>We do <strong>not</strong> sell, trade, rent, or otherwise transfer any information about our users to outside parties. We may disclose information only in the following rare circumstances:</p>
+    <ul>
+      <li><strong>Legal requirement:</strong> If required by law, regulation, or court order</li>
+      <li><strong>Safety:</strong> To protect the rights, property, or safety of users or the public</li>
+      <li><strong>Business transfer:</strong> In the event of a merger or acquisition (users will be notified)</li>
+    </ul>
+    <div class="highlight-box green">
+      <p>&#9989; <strong>We never sell your data.</strong> No data brokers. No advertisers. No third-party marketers.</p>
+    </div>
+  </div>
+
+  <!-- 6. THIRD PARTY -->
+  <div class="section" id="third-party">
+    <div class="section-header">
+      <div class="section-icon">&#128279;</div>
+      <h2>6. Third-Party Services</h2>
+    </div>
+    <p>The App currently does <strong>not</strong> integrate third-party analytics, advertising SDKs, or social media plugins. The only third-party platforms involved are:</p>
+    <ul>
+      <li><strong>Google Play Store</strong> – for app distribution. Google may collect data as part of their platform operations. Please review <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+      <li><strong>Android OS</strong> – the operating system may collect anonymized crash/diagnostic data per Google's policies.</li>
+    </ul>
+    <div class="highlight-box orange">
+      <p>&#9888;&#65039; If future versions include third-party SDKs (e.g., ads or analytics), this Privacy Policy will be updated before release.</p>
+    </div>
+  </div>
+
+  <!-- 7. CHILDREN -->
+  <div class="section" id="children">
+    <div class="section-header">
+      <div class="section-icon">&#128103;</div>
+      <h2>7. Children's Privacy</h2>
+    </div>
+    <p>The App is suitable for all ages, including children under 13. We are fully compliant with the <strong>Children's Online Privacy Protection Act (COPPA)</strong> and Google Play's <strong>Families Policy</strong>.</p>
+    <ul>
+      <li>We do <strong>not</strong> knowingly collect personal data from children</li>
+      <li>The App requires <strong>no account creation</strong> or personal information to play</li>
+      <li>There are <strong>no in-app purchases</strong> or external links targeting children</li>
+      <li>There is <strong>no social interaction</strong> or user-generated content</li>
+    </ul>
+    <p>If you are a parent or guardian and believe your child has provided personal information, please contact us immediately.</p>
+  </div>
+
+  <!-- 8. SECURITY -->
+  <div class="section" id="security">
+    <div class="section-header">
+      <div class="section-icon">&#128274;</div>
+      <h2>8. Data Security</h2>
+    </div>
+    <p>Since the App operates entirely offline and collects no personal data, the risk of a data breach involving your personal information is essentially zero.</p>
+    <ul>
+      <li>All game data is stored <strong>locally on your device only</strong></li>
+      <li>No data is transmitted over any network</li>
+      <li>No servers or databases store your information</li>
+      <li>The App uses no internet permissions</li>
+    </ul>
+    <div class="highlight-box purple">
+      <p>&#128737;&#65039; <strong>Your data never leaves your device.</strong></p>
+    </div>
+  </div>
+
+  <!-- 9. RETENTION -->
+  <div class="section" id="retention">
+    <div class="section-header">
+      <div class="section-icon">&#128197;</div>
+      <h2>9. Data Retention</h2>
+    </div>
+    <p>The App stores only local game state data (such as scores during a session) on your device. This data is:</p>
+    <ul>
+      <li>Stored only on your local device</li>
+      <li>Not backed up to any external server</li>
+      <li>Automatically cleared when you uninstall the App</li>
+      <li>Manageable via Android Settings &rarr; Apps &rarr; Tic Tac Toe &rarr; Clear Data</li>
+    </ul>
+    <p>We retain no data on our end, as no data is ever transmitted to us.</p>
+  </div>
+
+  <!-- 10. RIGHTS -->
+  <div class="section" id="rights">
+    <div class="section-header">
+      <div class="section-icon">&#9878;&#65039;</div>
+      <h2>10. Your Rights (GDPR / CCPA)</h2>
+    </div>
+    <p>Depending on your location, you may have rights under applicable privacy laws (GDPR for EU residents, CCPA for California residents). These include:</p>
+    <ul>
+      <li><strong>Right to Access:</strong> Request information about data we hold about you</li>
+      <li><strong>Right to Deletion:</strong> Request deletion of any data associated with you</li>
+      <li><strong>Right to Correction:</strong> Request correction of inaccurate data</li>
+      <li><strong>Right to Portability:</strong> Receive your data in a portable format</li>
+      <li><strong>Right to Object:</strong> Object to certain data processing activities</li>
+      <li><strong>Right to Withdraw Consent:</strong> Withdraw consent at any time</li>
+    </ul>
+    <p>Since we collect no personal data, most of these rights are automatically satisfied. You may still contact us with any requests or concerns.</p>
+  </div>
+
+  <!-- 11. CHANGES -->
+  <div class="section" id="changes">
+    <div class="section-header">
+      <div class="section-icon">&#128260;</div>
+      <h2>11. Changes to This Policy</h2>
+    </div>
+    <p>We may update this Privacy Policy from time to time. Any changes will be reflected by updating the <strong>"Last updated"</strong> date at the top of this page.</p>
+    <p>For significant changes, we will provide a more prominent notice such as an in-app notification or Play Store release notes.</p>
+    <div class="highlight-box orange">
+      <p>&#128226; Continued use of the App after any changes constitutes your acceptance of the updated Privacy Policy.</p>
+    </div>
+  </div>
+
+  <!-- 12. CONTACT -->
+  <div class="section" id="contact">
+    <div class="section-header">
+      <div class="section-icon">&#128172;</div>
+      <h2>12. Contact Us</h2>
+    </div>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or the App, please feel free to reach out:</p>
+    <div class="contact-card">
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:12px;">Developer &middot; Sandipan</p>
+      <a href="mailto:t50649532@gmail.com">&#128231; t50649532@gmail.com</a>
+      <br /><br />
+      <a href="https://github.com/t50649532-lang" target="_blank" rel="noopener">&#128025; github.com/t50649532-lang</a>
+      <p style="color:var(--text-dim);font-size:13px;margin-top:12px;">We aim to respond within <strong style="color:var(--text-muted)">3&ndash;5 business days</strong>.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 <span>Sandipan</span> &middot; Tic Tac Toe &middot; <code>com.sandipan.tictactoe</code></p>
+  <p style="margin-top:8px;">This privacy policy was last updated on <span>July 14, 2025</span>.</p>
+</footer>
+
+</body>
+</html>
